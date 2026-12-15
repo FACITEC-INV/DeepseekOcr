@@ -12,7 +12,7 @@ from ci_parser import CIParser
 
 metrics = None
 
-app = FastAPI(title="DeepSeek OCR API")
+app = FastAPI(title="DeepSeek OCR 2 API")
 
 llm = None
 parser = None
@@ -27,7 +27,7 @@ async def startup_event():
     global llm, parser
 
     llm = LLM(
-        model="deepseek-ai/DeepSeek-OCR",
+        model="deepseek-ai/DeepSeek-OCR-2",
         enable_prefix_caching=False,
         mm_processor_cache_gb=0,
         logits_processors=[NGramPerReqLogitsProcessor]
@@ -36,7 +36,7 @@ async def startup_event():
     parser = CIParser()
     metrics.loaded()
 
-    print("✅ DeepSeek OCR y parser inicializados")
+    print("✅ DeepSeek OCR 2 y parser inicializados")
 
 # -----------------------------
 # 🔹 Shutdown
@@ -47,7 +47,7 @@ async def shutdown_event():
 
     if llm:
         llm.shutdown()
-        print("🛑 DeepSeek OCR cerrado")
+        print("🛑 DeepSeek OCR 2 cerrado")
 
     if parser:
         parser.close()

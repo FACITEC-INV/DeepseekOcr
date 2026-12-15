@@ -9,9 +9,9 @@ from ci_parser import CIParser
 # -----------------------------
 # 🔹 Inicializar modelos
 # -----------------------------
-# DeepSeek OCR
+# DeepSeek OCR 2
 llm = LLM(
-    model="deepseek-ai/DeepSeek-OCR",
+    model="deepseek-ai/DeepSeek-OCR-2",
     enable_prefix_caching=False,
     mm_processor_cache_gb=0,
     logits_processors=[NGramPerReqLogitsProcessor]
