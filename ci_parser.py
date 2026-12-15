@@ -5,7 +5,7 @@ import json
 from fuzzywuzzy import fuzz
 
 class CIParser:
-    def __init__(self, threshold=80):
+    def __init__(self, threshold=70):
         """
         threshold: porcentaje mínimo de similitud para considerar un label como coincidencia
         """
