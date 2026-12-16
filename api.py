@@ -1,3 +1,5 @@
+from inference_config import MODEL, engine_options, generation_limit
+
 from benchmark_metrics import Benchmark
 
 from fastapi import FastAPI, UploadFile, File
@@ -27,7 +29,8 @@ async def startup_event():
     global llm, parser
 
     llm = LLM(
-        model="deepseek-ai/DeepSeek-OCR-2",
+        model=MODEL,
+        **engine_options(),
         enable_prefix_caching=False,
         mm_processor_cache_gb=0,
         logits_processors=[NGramPerReqLogitsProcessor]
@@ -79,7 +82,7 @@ async def ocr_image(file: UploadFile = File(...)):
         # Parámetros de generación
         sampling_param = SamplingParams(
             temperature=0.0,
-            max_tokens=8192,
+            max_tokens=generation_limit(),
             extra_args=dict(
                 ngram_size=30,
                 window_size=90,
@@ -98,10 +101,17 @@ async def ocr_image(file: UploadFile = File(...)):
 
             results.append({
                 "raw": ocr_text,
-                "parsed": parsed
+                "parsed": parsed,
+                "diagnostics": {
+                    "raw_chars": len(ocr_text),
+                    "finish_reason": getattr(output.outputs[0], "finish_reason", None),
+                    "has_grounding_tags": "<|ref|>" in ocr_text,
+                    "empty_parsed": not any(parsed.values()),
+                }
             })
 
-        return {"json": results, "benchmark": benchmark, **benchmark}
+        return {"json": results, "benchmark": benchmark, "model": MODEL,
+                "configuration": {**engine_options(), "max_tokens": generation_limit()}, **benchmark}
 
     except Exception as e:
         return JSONResponse({"error": str(e)}, status_code=500)

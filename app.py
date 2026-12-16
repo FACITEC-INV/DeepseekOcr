@@ -1,3 +1,5 @@
+from inference_config import MODEL, engine_options, generation_limit
+
 # -----------------------------
 # ocr_run.py
 # -----------------------------
@@ -11,7 +13,8 @@ from ci_parser import CIParser
 # -----------------------------
 # DeepSeek OCR 2
 llm = LLM(
-    model="deepseek-ai/DeepSeek-OCR-2",
+    model=MODEL,
+    **engine_options(),
     enable_prefix_caching=False,
     mm_processor_cache_gb=0,
     logits_processors=[NGramPerReqLogitsProcessor]
@@ -36,7 +39,7 @@ model_input = [
 
 sampling_param = SamplingParams(
     temperature=0.0,
-    max_tokens=8192,
+    max_tokens=generation_limit(),
     extra_args=dict(
         ngram_size=30,
         window_size=90,
