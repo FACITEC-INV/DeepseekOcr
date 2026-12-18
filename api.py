@@ -39,7 +39,7 @@ async def startup_event():
     parser = CIParser()
     metrics.loaded()
 
-    print("✅ DeepSeek OCR 2 y parser inicializados")
+    print(f"DeepSeek-OCR-2: arranque completado en {metrics.load_time:.3f} segundos (modelo y parser)", flush=True)
 
 # -----------------------------
 # 🔹 Shutdown
